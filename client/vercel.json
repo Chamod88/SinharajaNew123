@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/admin/:path*", "destination": "https://admin.sinharajageodome.com/:path*" },
+    { "source": "/((?!admin/).*)", "destination": "/index.html" }
+  ]
+}

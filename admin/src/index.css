@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
+html,
+body,
+#root,
+.app {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* Adding custom styles for Material UI inputs */
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: var(--mui-palette-secondary-main) !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+    color: var(--mui-palette-secondary-main) !important;
+}
+
+.MuiInputBase-input::placeholder {
+    color: var(--mui-palette-secondary-light) !important;
+    opacity: 0.7;
+}
+
+/* For filled variant */
+.MuiFilledInput-root.Mui-focused {
+    border-bottom-color: var(--mui-palette-secondary-main) !important;
+}
+
+/* For standard variant */
+.MuiInput-root.Mui-focused:after {
+    border-bottom-color: var(--mui-palette-secondary-main) !important;
+}
