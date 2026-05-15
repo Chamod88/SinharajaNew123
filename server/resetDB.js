@@ -1,6 +1,7 @@
 // resetdb.js
 import mongoose from 'mongoose';
 import dotenv from "dotenv";
+import { getMongoUri } from "./config/env.js";
 
 // Load environment variables
 dotenv.config();
@@ -16,7 +17,7 @@ async function resetDatabase() {
   try {
     // Connect to MongoDB
     console.log('Connecting to MongoDB...');
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(getMongoUri());
     console.log('Connected to MongoDB');
     
     // Delete all documents from collections

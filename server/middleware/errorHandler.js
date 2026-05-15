@@ -1,6 +1,15 @@
 const errorHandler = (err, req, res, next) => {
+    const isProduction = process.env.NODE_ENV === 'production';
+
     // Log error for server-side debugging
     console.error(err.stack);
+
+    if (err.message === 'Not allowed by CORS') {
+      return res.status(403).json({
+        success: false,
+        message: 'Origin is not allowed to access this resource'
+      });
+    }
   
     // Mongoose validation error
     if (err.name === 'ValidationError') {
@@ -43,7 +52,7 @@ const errorHandler = (err, req, res, next) => {
     const statusCode = err.statusCode || 500;
     res.status(statusCode).json({
       success: false,
-      message: err.message || 'Server Error',
+      message: isProduction && statusCode >= 500 ? 'Internal server error' : err.message || 'Server Error',
       error: process.env.NODE_ENV === 'development' ? err.stack : undefined,
       stack: process.env.NODE_ENV === 'development' ? err.stack : undefined
     });
